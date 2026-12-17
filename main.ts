@@ -71,4 +71,5 @@ const clean = redactEmails(
   text.replace(/(?:sk|pk|mfk)_[A-Za-z0-9_-]{12,}/g, '[KEY]'),
 ).replace(/\b[0-9]{4}[- ]?[0-9]{4}[- ]?[0-9]{4}[- ]?[0-9]{4}\b/g, '[CARD]');
 const outName = name.endsWith('.in') ? name.slice(0, -3) + '.out' : name + '.out';
+// Write the redacted log byte-for-byte in latin1, preserving non-ASCII bytes.
 writeFileSync(outDir + '/' + outName, clean, 'latin1');
